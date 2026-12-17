@@ -3,7 +3,7 @@
 
 - CMakeLists.txt 固定公开模式并嵌入日照资源。
 - idf_component.yml 声明驱动和 JSON 组件依赖。
-- board.h 定义 HiFi 屏幕、按键、总线和 IMU 接线。
+- board.h 定义鱼鹰光电 HiFi 播放器的 屏幕、按键、总线和 IMU 接线。
 - main.c 读取触控和六轴，调度校准、时钟及渲染。
 - everest.h 定义模块共享的观测和场景状态。
 - clock.c、clock.h 转换板端时钟与显示时间。

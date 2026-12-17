@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # [INPUT]: Clang、FFmpeg、七份预烘焙资源。
-# [OUTPUT]: 全天 GIF 与原尺寸 MP4。
+# [OUTPUT]: 首页轻量 GIF、全天 GIF 与原尺寸 MP4。
 # [POS]: 主机预览入口，使用独立的临时目录和板端函数。
 # [PROTOCOL]: Update this header on change, then check AGENTS.md
 set -euo pipefail
@@ -23,3 +23,6 @@ ffmpeg -v error -y -f rawvideo -pixel_format rgb565le -video_size 460x460 -frame
   -loop 0 docs/everest-day.gif
 ffmpeg -v error -y -f rawvideo -pixel_format rgb565le -video_size 460x460 -framerate 25 -i "$d/day.raw" \
   -c:v libx264 -crf 16 -pix_fmt yuv420p -movflags +faststart docs/everest-day.mp4
+ffmpeg -v error -y -f rawvideo -pixel_format rgb565le -video_size 460x460 -framerate 25 -i "$d/day.raw" \
+  -filter_complex "fps=8,scale=256:256:flags=lanczos,format=rgb24,split[a][b];[a]palettegen=max_colors=160[p];[b][p]paletteuse=dither=bayer:bayer_scale=4" \
+  -loop 0 docs/everest-preview.gif

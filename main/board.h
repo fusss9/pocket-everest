@@ -1,5 +1,5 @@
 /**
- * [INPUT]: FAKE POD NANO PRO S31 硬件接线。
+ * [INPUT]: 鱼鹰光电 HiFi 播放器（ESP32-S31） 硬件接线。
  * [OUTPUT]: 定义屏幕尺寸、控制引脚和六轴地址。
  * [POS]: 仅适用于本项目的 HiFi 板型。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
